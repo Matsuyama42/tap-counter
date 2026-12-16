@@ -1,0 +1,135 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="Tap Counter">
+
+<title>Tap Counter</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  font-family: -apple-system, sans-serif;
+
+  background: #f2f2f7;
+
+  color: #111;
+
+  text-align: center;
+
+  padding: 40px 20px;
+
+}
+
+#count {
+
+  font-size: 100px;
+
+  font-weight: bold;
+
+  margin: 40px 0;
+
+}
+
+button {
+
+  width: 100%;
+
+  padding: 20px;
+
+  margin: 6px 0;
+
+  border: none;
+
+  border-radius: 16px;
+
+  font-size: 22px;
+
+  background: #007aff;
+
+  color: white;
+
+}
+
+.secondary {
+
+  background: #e5e5ea;
+
+  color: #111;
+
+}
+
+@media (prefers-color-scheme: dark) {
+
+  body { background: #000; color: #fff; }
+
+  .secondary { background: #333; color: #fff; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Tap Counter</h1>
+
+<p>Version 1.0</p>
+
+<div id="count">0</div>
+
+<button onclick="change(1)">＋ カウント</button>
+
+<button class="secondary" onclick="change(-1)">−1</button>
+
+<button class="secondary" onclick="reset()">リセット</button>
+
+<script>
+
+let count = Number(localStorage.getItem("count") || 0);
+
+function render() {
+
+  document.getElementById("count").textContent = count;
+
+  localStorage.setItem("count", count);
+
+}
+
+function change(n) {
+
+  count += n;
+
+  render();
+
+}
+
+function reset() {
+
+  count = 0;
+
+  render();
+
+}
+
+render();
+
+</script>
+
+</body>
+
+</html>
